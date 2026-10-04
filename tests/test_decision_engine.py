@@ -7,6 +7,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from app.catalog import load_catalog
 from app.domain import Action
 from app.engine.decision_engine import DecisionEngine, PolicyConfig, expected_positive_part, value_of_information
 from app.scoring.win_model import WinEstimate
@@ -106,12 +107,15 @@ def test_conflicts_widen_uncertainty_instead_of_forcing_escalation(engine, catal
     assert big.action == Action.ESCALATE
 
 
+_ENGINE = DecisionEngine()
+_MERCHANT = load_catalog().merchant("mch_05")   # loaded once: per-example file reads made this test flaky under load
+
+
 @settings(max_examples=200)
 @given(mu=st.floats(0, 1), delta=st.floats(0, 1), std=st.floats(0, 0.5),
        amount=st.integers(200, 200_000))
 def test_higher_win_probability_never_turns_contest_into_concede(mu, delta, std, amount):
-    from app.catalog import load_catalog
-    engine, m = DecisionEngine(), load_catalog().merchant("mch_05")
+    engine, m = _ENGINE, _MERCHANT
     case = make_case(amount_inr=Decimal(amount))
     lo = engine.decide(case, m, est(mu, std))
     hi = engine.decide(case, m, est(min(1.0, mu + delta), std))

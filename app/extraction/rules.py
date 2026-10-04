@@ -164,6 +164,7 @@ _LINE_PATTERNS: dict[DocType, list[re.Pattern]] = {
     DocType.FULFILMENT_RECORD: [re.compile(r"SKU-\d+|substitut|verified against|not the .* shown", re.I)],
     DocType.REFUND_RECORD: [re.compile(r"declined|no return or refund|unanswered|offered|return label", re.I)],
     DocType.INVOICE: [_AMOUNTS, _SIGNED, re.compile(r"not signed", re.I)],
+    DocType.CASE_SUMMARY: [],   # free-form narrative: rules never claim to have read it, so it goes to the LLM
 }
 
 

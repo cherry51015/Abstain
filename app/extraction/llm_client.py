@@ -145,7 +145,7 @@ class OpenAICompatibleClient:
                 0, min(self.backoff_cap_s, self.backoff_base_s * 2 ** attempt))
             logger.warning("llm call failed, retrying", extra={"attempt": attempt + 1, "error": last_error,
                                                                 "delay_s": round(delay, 2)})
-            await asyncio.sleep(min(delay, self.backoff_cap_s))
+            await sleep_until(time.perf_counter() + min(delay, self.backoff_cap_s))
 
         obs.LLM_CALLS.labels(outcome="exhausted").inc()
         raise LLMError(f"retries exhausted: {last_error}")
@@ -158,11 +158,18 @@ class OpenAICompatibleClient:
             now = time.perf_counter()
             slot = max(now, self._next_slot)
             self._next_slot = slot + self._min_interval_s
-        # asyncio's timers run on time.monotonic(), which ticks at ~15.6 ms on Windows, so a
-        # single sleep can wake early and send ahead of the quota. Re-check on the
-        # high-resolution clock until the reserved slot has really arrived.
-        while (remaining := slot - time.perf_counter()) > 0:  # noqa: ASYNC110 - waiting on a clock, not an event
-            await asyncio.sleep(remaining)
+        await sleep_until(slot)
+
+
+async def sleep_until(deadline: float) -> None:
+    """Sleep until time.perf_counter() reaches `deadline`, never less.
+
+    asyncio's timers run on time.monotonic(), which ticks at ~15.6 ms on Windows, so a single
+    asyncio.sleep can wake early. Waking early means sending before a pacing slot or a
+    provider's Retry-After has really passed, which earns another 429. Re-check on the
+    high-resolution clock until the deadline has truly arrived."""
+    while (remaining := deadline - time.perf_counter()) > 0:  # noqa: ASYNC110 - waiting on a clock, not an event
+        await asyncio.sleep(remaining)
 
 
 def _retry_after_seconds(r: httpx.Response) -> float | None:

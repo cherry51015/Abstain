@@ -1,0 +1,51 @@
+{
+ "cases": 150,
+ "usable": 150,
+ "samples_per_case": 1,
+ "llm_model": "qwen/qwen3.8-27b",
+ "merchant_win_rate": 0.86,
+ "by_category": {
+  "not_received": 51,
+  "not_as_described": 99
+ },
+ "with_facts": {
+  "auc": 0.549,
+  "brier": 0.461,
+  "ece": 0.5824,
+  "mean_p": 0.29
+ },
+ "recalibrated_cv": {
+  "auc": 0.408,
+  "brier": 0.1206,
+  "ece": 0.0098,
+  "mean_p": 0.861
+ },
+ "no_facts_baseline": {
+  "auc": 0.504,
+  "brier": 0.4592,
+  "ece": 0.5803
+ },
+ "base_rate_brier": 0.1204,
+ "auc_gain_ci95": [
+  -0.083,
+  0.177
+ ],
+ "facts_established": {
+  "delivery_confirmed": 12,
+  "signed_by_cardholder": 10,
+  "customer_acknowledged_receipt": 27,
+  "item_matches_description": 7,
+  "return_or_refund_offered": 35,
+  "avs_cvv_match": 0,
+  "ip_consistent_with_cardholder": 1,
+  "prior_undisputed_orders": 0,
+  "amount_matches_agreement": 8
+ },
+ "ungrounded_answers": 5,
+ "failed_samples": 0,
+ "tokens": 0,
+ "fact_accuracy": {
+  "checked": 0,
+  "accuracy": null
+ }
+}

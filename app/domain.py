@@ -58,21 +58,22 @@ class DocType(str, Enum):
     FULFILMENT_RECORD = "fulfilment_record"
     REFUND_RECORD = "refund_record"
     INVOICE = "invoice"
+    CASE_SUMMARY = "case_summary"   # a free-text account of the whole dispute (e.g. an ombudsman case)
 
 
 # Which document types can answer each fact. Used to tell "no document
 # covers this" (a true unknown) apart from "a document exists but the rules
 # could not read it" (a gap worth an LLM call).
 FACT_SOURCES: dict[str, tuple[DocType, ...]] = {
-    "delivery_confirmed": (DocType.CARRIER_RECORD,),
-    "signed_by_cardholder": (DocType.CARRIER_RECORD, DocType.INVOICE),
-    "customer_acknowledged_receipt": (DocType.CUSTOMER_MESSAGES,),
-    "item_matches_description": (DocType.FULFILMENT_RECORD,),
-    "return_or_refund_offered": (DocType.REFUND_RECORD,),
-    "avs_cvv_match": (DocType.ORDER_RECORD,),
-    "ip_consistent_with_cardholder": (DocType.ORDER_RECORD,),
-    "prior_undisputed_orders": (DocType.ORDER_RECORD,),
-    "amount_matches_agreement": (DocType.INVOICE,),
+    "delivery_confirmed": (DocType.CARRIER_RECORD, DocType.CASE_SUMMARY),
+    "signed_by_cardholder": (DocType.CARRIER_RECORD, DocType.INVOICE, DocType.CASE_SUMMARY),
+    "customer_acknowledged_receipt": (DocType.CUSTOMER_MESSAGES, DocType.CASE_SUMMARY),
+    "item_matches_description": (DocType.FULFILMENT_RECORD, DocType.CASE_SUMMARY),
+    "return_or_refund_offered": (DocType.REFUND_RECORD, DocType.CASE_SUMMARY),
+    "avs_cvv_match": (DocType.ORDER_RECORD, DocType.CASE_SUMMARY),
+    "ip_consistent_with_cardholder": (DocType.ORDER_RECORD, DocType.CASE_SUMMARY),
+    "prior_undisputed_orders": (DocType.ORDER_RECORD, DocType.CASE_SUMMARY),
+    "amount_matches_agreement": (DocType.INVOICE, DocType.CASE_SUMMARY),
 }
 
 

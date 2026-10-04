@@ -151,6 +151,39 @@ answer whose quote was not in the documents. The cascade's saving shows on famil
 LLM calls** because the rules read every document; on unfamiliar wording almost every dispute needs the LLM (75 of
 80), as it should.
 
+### Real-world test: UK Financial Ombudsman card disputes
+
+The synthetic benchmark proves the machinery; it cannot prove the models work on real disputes. So the system was
+also tested, **without retraining**, on 150 real chargeback decisions (goods not received or not as
+described, from 25 banks) published by the UK Financial Ombudsman Service. Details: [`eval/REAL_REPORT.md`](eval/REAL_REPORT.md).
+
+- **Leakage removed before the model reads anything** ([`scripts/collect_fos.py`](scripts/collect_fos.py)): only
+  "The complaint" and "What happened" are kept. The ombudsman's reasoning, the decision and the investigator's earlier
+  view are cut, because the decision usually follows the investigator. A fail-safe drops any text that could still
+  leak, and tests cover it. One leak was caught where the PDF split "An / investigator" across a line.
+- **Outcome labels come from the ombudsman** (*Not upheld* = merchant win, 86% of cases),
+  so ranking and calibration need no hand labelling.
+
+| real cases, n = 150 | AUC | Brier |
+|---|---|---|
+| synthetic-trained model, LLM-read facts | 0.549 | 0.461 |
+| same, recalibrated (5-fold cross-validated) | 0.408 | 0.1206 |
+| no facts (category only) | 0.504 | 0.4592 |
+| always predict the base rate | 0.5 | 0.1204 |
+
+**The honest result: the synthetic-trained model does not transfer to these real cases yet.**
+- Its probabilities were far too low (mean 0.29 vs 0.86 actual).
+  Cross-validated recalibration fixes the level but only ties predicting the base rate.
+- The facts give no reliable ranking signal: the AUC gain over no facts has a 95% CI of
+  [-0.083, +0.177].
+- The main reason is visible in the data: ombudsman narratives discuss the *bank's* handling of the chargeback
+  (deadlines, scheme rules) more than the merchant's evidence, so most of the nine facts are absent from the text.
+
+The fix is not more tuning on these 150 cases (that would be fitting the test set). It is to add the facts ombudsmen
+actually weigh, or to train on real outcomes once far more labelled cases exist. Fact-level accuracy on this set is
+pending a human check of the LLM's answers ([`data/real_fos/fact_review.csv`](data/real_fos/fact_review.csv)); it
+is never estimated from the LLM's own answers, since that would grade the LLM with itself.
+
 ## Design decisions (and what I measured)
 
 **1. The LLM extracts facts; it does not score the case.**
@@ -247,7 +280,8 @@ stage**:
 - The documents are synthetic, template-based text, so absolute accuracies will not transfer to real evidence. The
   *comparisons* (rules vs LLM under distribution shift, cascade cost, escalation value) are what the eval is for.
 - The LLM results cover 80 disputes per split (free-tier rate limits), so their CIs are wider than the 250-case runs.
-- The win model is trained on ground-truth facts standing in for analyst-reviewed history.
+- The win model is trained on ground-truth facts standing in for analyst-reviewed history, and the real-world test
+  above shows it does not yet transfer to ombudsman-judged disputes.
 
 ## API
 
@@ -281,6 +315,8 @@ python eval/run_eval.py           # offline eval (oracle + rules), no API calls
 python eval/run_eval.py --llm --limit 100   # adds LLM + cascade (uses API quota; cached and resumable)
 python scripts/portfolio_demo.py   # levels 2-3: planted-problem check through the real API
 python scripts/seed_demo.py       # load 600 resolved demo disputes so the Insights page has data (no LLM calls)
+python scripts/collect_fos.py     # download 150 real ombudsman chargeback decisions (cached, resumable)
+python eval/run_real_eval.py      # real-world test against the ombudsman's outcomes (uses API quota once; cached)
 python scripts/generate_dataset.py && python scripts/train_win_model.py   # rebuild data + model
 ```
 
@@ -302,6 +338,7 @@ tests/                 pytest + hypothesis
 
 ## What I would do next
 
-- Replace synthetic documents with a small hand-labelled set of real, anonymised evidence and re-run the same harness.
+- Extend the fact set with what ombudsmen weigh (chargeback deadlines, scheme rules, what the bank asked for), then
+  train on real outcomes once there are enough of them; finish the human fact check of the 150 real cases.
 - Move evaluation off the request path (a queue and workers) so long LLM budgets never hold an HTTP request open.
 - Recalibrate the win model from recorded outcomes when the calibration monitor alerts, behind a shadow-evaluation gate.
