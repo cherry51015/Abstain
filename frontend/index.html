@@ -4,288 +4,639 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abstain — Dispute Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ---------- theme tokens (light default; dark via OS or toggle) ---------- */
+  /* =====================================================================
+     Palette: Pastel Orchid Pink #E7B0DE · Deep Eggplant Violet #400849 ·
+     Signal Orange #FF5A0A. Light is the default; dark follows the
+     computer's setting or the toggle in the top bar.
+     ===================================================================== */
   :root{
     color-scheme: light;
-    --page:#f6f5f2; --surface:#fcfcfb; --surface-2:#f1f0ec; --line:#e1e0d9; --border:rgba(11,11,11,.10);
-    --ink:#0b0b0b; --ink-2:#52514e; --muted:#7a7873;
-    --accent:#2a78d6; --accent-soft:rgba(42,120,214,.10); --series-2:#eb6834;
-    --band:#b7d3f6; --marker:#2a78d6;
-    --good:#0ca30c; --good-ink:#006300; --good-soft:rgba(12,163,12,.10);
-    --bad:#d03b3b;  --bad-ink:#b3261e;  --bad-soft:rgba(208,59,59,.09);
-    --warn:#fab219; --warn-ink:#8a5a00; --warn-soft:rgba(250,178,25,.16);
-    --shadow:0 1px 2px rgba(11,11,11,.06), 0 4px 16px rgba(11,11,11,.04);
-    --radius:10px;
+    --orchid:#E7B0DE; --eggplant:#400849; --orange:#FF5A0A;
+    --page:#fcf5fb; --surface:#ffffff; --surface-2:#f8ecf6; --line:#efd9eb; --border:rgba(64,8,73,.10);
+    --ink:#2a0530; --ink-2:#5e3a63; --muted:#977a9c;
+    --accent:#400849; --accent-soft:rgba(231,176,222,.38);
+    --orange-ink:#d94600; --orange-soft:rgba(255,90,10,.10);
+    --series-2:#FF5A0A;
+    --band:#E7B0DE; --marker:#400849;
+    --good:#1f9d55; --good-ink:#137a40; --good-soft:rgba(31,157,85,.10);
+    --bad:#e5484d;  --bad-ink:#c4262c;  --bad-soft:rgba(229,72,77,.09);
+    --warn:#f5a524; --warn-ink:#9a5b00; --warn-soft:rgba(245,165,36,.15);
+    --person:#400849; --person-ink:#400849; --person-soft:rgba(231,176,222,.45);
+    --shadow:0 1px 2px rgba(64,8,73,.05), 0 8px 24px rgba(64,8,73,.06);
+    --shadow-lg:0 2px 6px rgba(64,8,73,.06), 0 22px 50px rgba(64,8,73,.14);
+    --radius:16px;
+    --display:Anton,"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+    --serif:Fraunces,Georgia,"Times New Roman",serif;
   }
   @media (prefers-color-scheme: dark){
     :root:where(:not([data-theme="light"])){
       color-scheme: dark;
-      --page:#0d0d0d; --surface:#1a1a19; --surface-2:#242422; --line:#2c2c2a; --border:rgba(255,255,255,.10);
-      --ink:#ffffff; --ink-2:#c3c2b7; --muted:#9a998f;
-      --accent:#3987e5; --accent-soft:rgba(57,135,229,.16); --series-2:#d95926;
-      --band:#184f95; --marker:#6da7ec;
-      --good-ink:#33c133; --good-soft:rgba(12,163,12,.16);
-      --bad-ink:#ff7a72; --bad-soft:rgba(208,59,59,.18);
-      --warn-ink:#fab219; --warn-soft:rgba(250,178,25,.14);
-      --shadow:none;
+      --page:#14031a; --surface:#1f0826; --surface-2:#2a0f33; --line:#3d1a47; --border:rgba(231,176,222,.12);
+      --ink:#fbeefa; --ink-2:#dcc0dc; --muted:#a787a9;
+      --accent:#E7B0DE; --accent-soft:rgba(231,176,222,.14);
+      --orange-ink:#ff8a4d; --orange-soft:rgba(255,90,10,.15);
+      --band:#6b2a73; --marker:#E7B0DE;
+      --good-ink:#4ade80; --good-soft:rgba(34,197,94,.14);
+      --bad-ink:#ff8a8e; --bad-soft:rgba(229,72,77,.16);
+      --warn-ink:#fbbf4a; --warn-soft:rgba(245,165,36,.14);
+      --person:#E7B0DE; --person-ink:#f0c9ea; --person-soft:rgba(231,176,222,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+      --shadow-lg:0 22px 50px rgba(0,0,0,.5);
     }
   }
   :root[data-theme="dark"]{
     color-scheme: dark;
-    --page:#0d0d0d; --surface:#1a1a19; --surface-2:#242422; --line:#2c2c2a; --border:rgba(255,255,255,.10);
-    --ink:#ffffff; --ink-2:#c3c2b7; --muted:#9a998f;
-    --accent:#3987e5; --accent-soft:rgba(57,135,229,.16); --series-2:#d95926;
-    --band:#184f95; --marker:#6da7ec;
-    --good-ink:#33c133; --good-soft:rgba(12,163,12,.16);
-    --bad-ink:#ff7a72; --bad-soft:rgba(208,59,59,.18);
-    --warn-ink:#fab219; --warn-soft:rgba(250,178,25,.14);
-    --shadow:none;
+    --page:#14031a; --surface:#1f0826; --surface-2:#2a0f33; --line:#3d1a47; --border:rgba(231,176,222,.12);
+    --ink:#fbeefa; --ink-2:#dcc0dc; --muted:#a787a9;
+    --accent:#E7B0DE; --accent-soft:rgba(231,176,222,.14);
+    --orange-ink:#ff8a4d; --orange-soft:rgba(255,90,10,.15);
+    --band:#6b2a73; --marker:#E7B0DE;
+    --good-ink:#4ade80; --good-soft:rgba(34,197,94,.14);
+    --bad-ink:#ff8a8e; --bad-soft:rgba(229,72,77,.16);
+    --warn-ink:#fbbf4a; --warn-soft:rgba(245,165,36,.14);
+    --person:#E7B0DE; --person-ink:#f0c9ea; --person-soft:rgba(231,176,222,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+    --shadow-lg:0 22px 50px rgba(0,0,0,.5);
   }
 
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--page); color:var(--ink); display:flex; min-height:100vh;
-    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  /* Make the "hidden" attribute always win over display:flex / grid set below. */
+  [hidden]{ display:none !important; }
+  /* Keep scrolled-to sections clear of the sticky top bar. */
+  #tryStart, #result{ scroll-margin-top:84px; }
+  body{ margin:0; background:var(--page); color:var(--ink); min-height:100vh;
+    font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
   button{ font:inherit; color:inherit; }
-  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  a{ color:var(--accent); }
+  :focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
   .num{ font-variant-numeric:tabular-nums; }
 
-  /* ---------- side rail ---------- */
-  .rail{ width:248px; flex-shrink:0; padding:24px 16px; display:flex; flex-direction:column; gap:22px;
-    border-right:1px solid var(--line); background:var(--surface); position:sticky; top:0; height:100vh; }
-  .brand{ font-size:21px; font-weight:700; letter-spacing:-.02em; }
-  .brand-sub{ color:var(--ink-2); font-size:12.5px; margin-top:4px; line-height:1.5; }
-  nav{ display:flex; flex-direction:column; gap:4px; }
-  nav button{ all:unset; cursor:pointer; padding:10px 12px; border-radius:8px; display:flex; flex-direction:column; gap:2px; }
-  nav button:hover{ background:var(--surface-2); }
-  nav button.active{ background:var(--accent-soft); }
-  nav .t{ font-weight:600; font-size:14px; }
-  nav button.active .t{ color:var(--accent); }
-  nav .h{ color:var(--muted); font-size:12px; }
-  .rail-foot{ margin-top:auto; display:flex; flex-direction:column; gap:8px; font-size:12px; color:var(--ink-2); }
-  .status{ display:flex; align-items:center; gap:8px; }
-  .dot{ width:8px; height:8px; border-radius:50%; background:var(--muted); }
-  .dot.live{ background:var(--good); } .dot.rules{ background:var(--warn); }
-  .rail input{ width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-2);
-    padding:6px 8px; border-radius:6px; font:12px ui-monospace,Consolas,monospace; }
-  .theme-btn{ all:unset; cursor:pointer; padding:6px 8px; border:1px solid var(--line); border-radius:6px; text-align:center; }
+  /* Tiny uppercase label with a short rule, as on editorial pages */
+  .micro{ font-size:10.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; line-height:1.6; }
+  .micro.rule::after{ content:''; display:block; width:22px; height:1.5px; background:currentColor; margin-top:8px; opacity:.7; }
 
-  /* ---------- layout ---------- */
-  main{ flex:1; padding:32px 40px 64px; max-width:1060px; min-width:0; }
-  .view{ display:none; } .view.active{ display:block; }
-  h1{ font-size:26px; letter-spacing:-.02em; margin:0 0 6px; }
-  .lead{ color:var(--ink-2); margin:0 0 22px; max-width:70ch; }
-  h2{ font-size:15px; margin:0 0 4px; }
-  .sub{ color:var(--muted); font-size:13px; margin:0 0 14px; }
+  /* =====================================================================
+     Top bar
+     ===================================================================== */
+  .topbar{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--page) 86%, transparent);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .topbar-in{ max-width:1200px; margin:0 auto; padding:12px 32px; display:flex; align-items:center; gap:28px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:22px; letter-spacing:.04em; color:var(--ink); }
+  .brand .mark{ width:30px; height:30px; border-radius:50%; background:var(--orange); display:grid; place-items:center; color:#fff; }
+  nav{ display:flex; gap:26px; flex:1; justify-content:center; }
+  nav button{ all:unset; cursor:pointer; white-space:nowrap; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
+    padding:6px 0; position:relative; display:flex; align-items:center; gap:7px; }
+  nav button:hover{ color:var(--ink); }
+  nav button.active{ color:var(--ink); }
+  nav button.active::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--orange); }
+  nav button.active::after{ content:''; position:absolute; left:0; right:0; bottom:-13px; height:2px; background:var(--orange); }
+  .tools{ margin-left:auto; display:flex; align-items:center; gap:10px; font-size:12px; color:var(--ink-2); }
+  .status{ display:flex; align-items:center; gap:7px; font-weight:600; white-space:nowrap; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--muted); flex-shrink:0; }
+  .dot.live{ background:var(--good); box-shadow:0 0 0 4px var(--good-soft); }
+  .dot.rules{ background:var(--warn); box-shadow:0 0 0 4px var(--warn-soft); }
+  .dot.waking{ background:var(--orange); animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ opacity:.3; } }
+  .icon-btn{ all:unset; cursor:pointer; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--ink); }
+  .icon-btn:hover{ border-color:var(--orange); color:var(--orange-ink); }
+  .settings{ position:relative; }
+  .settings summary{ list-style:none; }
+  .settings summary::-webkit-details-marker{ display:none; }
+  .settings .pop{ position:absolute; right:0; top:44px; width:300px; padding:14px; border-radius:14px; background:var(--surface);
+    border:1px solid var(--border); box-shadow:var(--shadow-lg); }
+  .settings input{ width:100%; margin-top:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-2);
+    padding:7px 9px; border-radius:8px; font:12px ui-monospace,Consolas,monospace; }
+
+  /* =====================================================================
+     Page layout and shared pieces
+     ===================================================================== */
+  main{ max-width:1200px; margin:0 auto; padding:26px 32px 80px; }
+  .view{ display:none; } .view.active{ display:block; animation:fadeUp .35s ease-out both; }
+  h1{ font-family:var(--display); font-weight:400; font-size:54px; line-height:1; letter-spacing:.01em; text-transform:uppercase; margin:6px 0 12px; color:var(--ink); }
+  .lead{ color:var(--ink-2); margin:0 0 26px; max-width:72ch; font-size:15.5px; }
+  h2{ font-size:17px; font-weight:750; margin:0 0 4px; letter-spacing:-.015em; }
+  .sub{ color:var(--muted); font-size:13.5px; margin:0 0 16px; }
   .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-    box-shadow:var(--shadow); padding:20px 22px; margin-bottom:16px; }
+    box-shadow:var(--shadow); padding:24px 26px; margin-bottom:18px; }
   .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-  label{ display:block; font-size:12.5px; color:var(--ink-2); margin-bottom:5px; font-weight:500; }
-  input[type=text],input[type=number],select,textarea{ width:100%; background:var(--surface); color:var(--ink);
-    border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:inherit; font-size:14px; }
-  textarea{ font:12.5px/1.5 ui-monospace,Consolas,monospace; min-height:70px; resize:vertical; }
-  .btn{ all:unset; cursor:pointer; background:var(--accent); color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; }
-  .btn:disabled{ opacity:.5; cursor:default; }
-  .btn-2{ all:unset; cursor:pointer; padding:7px 13px; border-radius:8px; border:1px solid var(--line); background:var(--surface); font-size:13.5px; }
-  .btn-2:hover{ border-color:var(--accent); }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  label{ display:block; font-size:12.5px; color:var(--ink-2); margin-bottom:6px; font-weight:600; }
+  .hint{ font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.4; }
+  input[type=text],input[type=number],select,textarea{ width:100%; background:var(--surface-2); color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; transition:border-color .15s, box-shadow .15s, background .15s; }
+  input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{ outline:none; border-color:var(--orange); background:var(--surface);
+    box-shadow:0 0 0 4px var(--orange-soft); }
+  textarea{ font:12.5px/1.55 ui-monospace,Consolas,monospace; min-height:84px; resize:vertical; }
+  textarea::placeholder{ color:var(--muted); opacity:.75; }
+  /* Primary: solid orange pill with an arrow. Secondary: outline pill. */
+  .btn{ all:unset; cursor:pointer; background:var(--orange); color:#fff; padding:13px 26px; border-radius:999px; font-weight:700;
+    font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; box-shadow:0 10px 24px rgba(255,90,10,.32);
+    transition:transform .15s, box-shadow .15s; display:inline-flex; gap:10px; align-items:center; }
+  .btn::after{ content:'→'; font-size:15px; letter-spacing:0; }
+  .btn:hover:not(:disabled){ transform:translateY(-1px); box-shadow:0 14px 30px rgba(255,90,10,.42); }
+  .btn:disabled{ opacity:.55; cursor:default; box-shadow:none; }
+  .btn-2{ all:unset; cursor:pointer; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font-size:13px; font-weight:600; }
+  .btn-2:hover{ border-color:var(--orange); color:var(--orange-ink); }
+  .pill-out{ all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:14px; padding:11px 20px; border-radius:999px;
+    border:1.5px solid currentColor; font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+  .pill-out::after{ content:'→'; font-size:15px; letter-spacing:0; }
+  .pill-out:hover{ background:color-mix(in srgb, currentColor 10%, transparent); }
   .chips-row{ display:flex; gap:8px; flex-wrap:wrap; }
-  .pill{ all:unset; cursor:pointer; padding:7px 13px; border-radius:999px; border:1px solid var(--line); font-size:13px; background:var(--surface); }
-  .pill:hover{ border-color:var(--accent); color:var(--accent); }
   .error{ color:var(--bad-ink); font-size:13.5px; margin-top:10px; }
   .muted{ color:var(--muted); }
   details.more summary{ cursor:pointer; color:var(--ink-2); font-size:13.5px; font-weight:600; }
   details.more[open] summary{ margin-bottom:10px; }
+  .eyebrow{ display:block; color:var(--orange-ink); margin-bottom:8px; }
+  .serif{ font-family:var(--serif); font-style:italic; font-weight:500; text-transform:none; letter-spacing:-.01em; }
 
-  /* ---------- decision hero ---------- */
-  .hero{ border-radius:var(--radius); padding:22px 24px; margin-bottom:16px; border:1px solid var(--border);
-    display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; }
-  .hero.CONTEST{ background:var(--good-soft); } .hero.CONCEDE{ background:var(--bad-soft); } .hero.ESCALATE{ background:var(--warn-soft); }
-  .hero .icon{ width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-size:26px; font-weight:800; color:#fff; }
-  .hero.CONTEST .icon{ background:var(--good); } .hero.CONCEDE .icon{ background:var(--bad); }
-  .hero.ESCALATE .icon{ background:var(--warn); color:#3a2600; }
-  .hero .verdict{ font-size:24px; font-weight:750; letter-spacing:-.02em; }
-  .hero.CONTEST .verdict{ color:var(--good-ink); } .hero.CONCEDE .verdict{ color:var(--bad-ink); } .hero.ESCALATE .verdict{ color:var(--warn-ink); }
-  .hero .why{ color:var(--ink-2); margin-top:2px; }
-  .sure{ font-size:12.5px; padding:5px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--border); white-space:nowrap; }
+  /* "Server is waking up" banner (free hosting sleeps when idle) */
+  .wake{ display:flex; gap:14px; align-items:center; padding:14px 18px; border-radius:var(--radius); margin-bottom:18px;
+    background:var(--orange-soft); border:1px solid color-mix(in srgb, var(--orange) 35%, transparent); }
+  .wake .spin{ width:22px; height:22px; border-radius:50%; border:3px solid color-mix(in srgb, var(--orange) 30%, transparent);
+    border-top-color:var(--orange); animation:spin .9s linear infinite; flex-shrink:0; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .wake b{ color:var(--orange-ink); }
 
-  /* ---------- tiles ---------- */
-  .tile{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); }
-  .tile .k{ font-size:12.5px; color:var(--ink-2); }
-  .tile .v{ font-size:24px; font-weight:700; letter-spacing:-.02em; margin-top:2px; }
+  /* =====================================================================
+     Landing banner (orchid in both themes, eggplant type, orange accents)
+     ===================================================================== */
+  .landing{ position:relative; overflow:hidden; border-radius:26px; background:var(--orchid); color:var(--eggplant);
+    padding:30px 40px 0; margin-bottom:28px; box-shadow:var(--shadow-lg); }
+  .landing::before{ content:''; position:absolute; right:-160px; top:-200px; width:620px; height:620px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.55), transparent 62%); }
+  .landing > *{ position:relative; }
+  .landing-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:center; min-height:420px; }
+  .landing .micro{ color:var(--eggplant); }
+  .landing h1{ font-size:112px; line-height:.86; margin:18px 0 14px; color:var(--eggplant); letter-spacing:.005em; }
+  .landing .tag{ font-family:var(--serif); font-style:italic; font-size:27px; line-height:1.2; margin:0 0 14px; max-width:20ch; }
+  .landing .tag b{ color:var(--orange); font-weight:700; }
+  .landing p.copy{ margin:0 0 22px; max-width:54ch; color:rgba(64,8,73,.82); font-size:14.5px; }
+  .landing .cta{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .landing .pill-out{ color:var(--eggplant); }
+  .side-index{ position:absolute; right:0; top:10px; text-align:right; color:var(--eggplant); }
+  .side-index .n{ font-family:var(--display); font-size:26px; line-height:1; }
+
+  /* The "decision orb": a product-style visual built from CSS only */
+  .orb-wrap{ position:relative; height:400px; display:grid; place-items:center; }
+  .orb{ width:300px; height:300px; border-radius:50%; position:relative; display:grid; place-items:center;
+    background:conic-gradient(var(--orange) 0 86%, rgba(64,8,73,.18) 86% 100%);
+    box-shadow:0 30px 60px rgba(64,8,73,.35); animation:float 6s ease-in-out infinite; }
+  .orb::before{ content:''; position:absolute; inset:16px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #6a1a76 0%, var(--eggplant) 55%, #24022a 100%); }
+  .orb .core{ position:relative; text-align:center; color:var(--orchid); }
+  .orb .big{ font-family:var(--display); font-size:86px; line-height:.9; color:#fff; }
+  .orb .big small{ font-size:40px; color:var(--orchid); }
+  .orb .lbl{ font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin-top:6px; }
+  .orb .rng{ font-family:var(--serif); font-style:italic; font-size:15px; color:#ffb48a; margin-top:2px; }
+  .chip{ position:absolute; display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; background:#fff; color:var(--eggplant);
+    font-size:12px; font-weight:700; box-shadow:0 12px 26px rgba(64,8,73,.18); white-space:nowrap; animation:float 6s ease-in-out infinite; }
+  .chip i{ width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:11px; color:#fff; }
+  .chip.c1{ top:34px; left:-6px; animation-delay:-1s; } .chip.c1 i{ background:var(--good); }
+  .chip.c2{ top:150px; right:-18px; animation-delay:-3s; } .chip.c2 i{ background:var(--orange); }
+  .chip.c3{ bottom:42px; left:6px; animation-delay:-2s; } .chip.c3 i{ background:var(--eggplant); }
+  @keyframes float{ 50%{ transform:translateY(-10px); } }
+
+  /* Stat row along the bottom of the banner, split by thin dividers */
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(64,8,73,.18); margin:6px -40px 0; }
+  .stat{ padding:18px 24px 22px; border-right:1px solid rgba(64,8,73,.18); }
+  .stat:first-child{ padding-left:40px; } .stat:last-child{ border-right:0; }
+  .stat .v{ font-family:var(--display); font-size:34px; line-height:1; color:var(--eggplant); }
+  .stat .v em{ font-style:normal; color:var(--orange); }
+  .stat .d{ font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(64,8,73,.72); margin-top:6px; line-height:1.45; }
+
+  /* Section headings */
+  .sec-title{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:34px 0 14px; }
+  .sec-title h2{ font-family:var(--display); font-weight:400; font-size:34px; line-height:1; text-transform:uppercase; letter-spacing:.01em; margin:4px 0 0; }
+  .sec-title .micro{ color:var(--orange-ink); }
+  .link-btn{ all:unset; cursor:pointer; color:var(--ink); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; display:inline-flex; gap:8px; }
+  .link-btn::after{ content:'→'; letter-spacing:0; color:var(--orange); }
+  .link-btn:hover{ color:var(--orange-ink); }
+
+  /* Pipeline: the five stages of a decision */
+  .pipe{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .stage{ position:relative; padding:18px 16px 16px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .stage:not(:last-child)::after{ content:'→'; position:absolute; right:-12px; top:28px; z-index:2;
+    width:22px; height:22px; border-radius:50%; background:var(--orange); color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center; }
+  .stage .sn{ font-family:var(--display); font-size:30px; line-height:1; color:var(--orange); }
+  .stage .stt{ font-family:var(--display); font-size:19px; letter-spacing:.02em; text-transform:uppercase; margin:8px 0 6px; }
+  .stage .sd{ font-size:12.5px; color:var(--ink-2); line-height:1.5; }
+  .stage .smart{ margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-family:var(--serif); font-style:italic; font-size:13px; color:var(--accent); line-height:1.4; }
+
+  /* How-to-test steps */
+  .steps3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 18px; }
+  .step{ display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border-radius:16px; background:var(--accent-soft); }
+  .step .n{ font-family:var(--display); font-size:30px; line-height:1; color:var(--orange); flex-shrink:0; }
+  .step .st{ font-weight:700; font-size:14px; }
+  .step .sd{ font-size:12.5px; color:var(--ink-2); }
+
+  /* Scenario (test case) cards */
+  .scenarios{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .scn{ all:unset; cursor:pointer; position:relative; display:flex; flex-direction:column; gap:8px; padding:20px 20px 18px;
+    border-radius:16px; border:1.5px solid var(--line); background:var(--surface); transition:border-color .15s, transform .15s, box-shadow .15s; }
+  .scn:hover{ border-color:var(--orange); transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+  .scn.selected{ border-color:var(--orange); box-shadow:0 0 0 4px var(--orange-soft); }
+  .scn.selected::after{ content:'● Loaded in the form'; position:absolute; top:16px; right:16px; font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--orange-ink); }
+  .scn .emoji{ width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:21px; background:var(--accent-soft); }
+  .scn .stitle{ font-weight:750; font-size:16px; letter-spacing:-.01em; }
+  .scn .story{ font-size:13px; color:var(--ink-2); }
+  .scn .meta{ display:flex; flex-direction:column; gap:8px; margin-top:4px; padding-top:12px; border-top:1px dashed var(--line); font-size:12.5px; }
+  .scn .meta > div{ display:flex; gap:10px; align-items:baseline; }
+  .scn .meta .lab{ color:var(--muted); width:76px; flex-shrink:0; font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .scn .watch b{ color:var(--orange-ink); }
+  .expect{ display:inline-flex; align-items:center; gap:5px; font-weight:700; font-size:12px; padding:2px 10px; border-radius:999px; }
+  .expect.CONTEST{ background:var(--good-soft); color:var(--good-ink); }
+  .expect.CONCEDE{ background:var(--bad-soft); color:var(--bad-ink); }
+  .expect.ESCALATE{ background:var(--person-soft); color:var(--person-ink); }
+  .tryit{ display:flex; gap:12px; align-items:flex-start; margin-top:16px; padding:14px 18px; border-radius:14px;
+    background:var(--orange-soft); font-size:13.5px; color:var(--ink); }
+  .tryit .ti{ font-size:18px; line-height:1.2; }
+
+  /* Form sections */
+  .form-sec{ font-size:10.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+    margin:22px 0 12px; display:flex; align-items:center; gap:10px; }
+  .form-sec::after{ content:''; flex:1; height:1px; background:var(--line); }
+  .check{ margin:16px 0 0; display:flex; gap:9px; align-items:center; font-weight:500; font-size:13.5px; color:var(--ink-2); }
+  .check input{ width:16px; height:16px; accent-color:var(--orange); }
+  .submit-row{ margin-top:22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+
+  /* =====================================================================
+     Decision result
+     ===================================================================== */
+  .hero{ border-radius:20px; padding:24px 26px; margin-bottom:12px; border:1px solid var(--border);
+    display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:center; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+  .hero.CONTEST{ background:linear-gradient(135deg, var(--good-soft), transparent 70%), var(--surface); border-left:6px solid var(--good); }
+  .hero.CONCEDE{ background:linear-gradient(135deg, var(--bad-soft), transparent 70%), var(--surface); border-left:6px solid var(--bad); }
+  .hero.ESCALATE{ background:linear-gradient(135deg, var(--person-soft), transparent 70%), var(--surface); border-left:6px solid var(--person); }
+  .hero .icon{ width:60px; height:60px; border-radius:50%; display:grid; place-items:center; font-size:28px; font-weight:800; color:#fff; }
+  .hero.CONTEST .icon{ background:var(--good); box-shadow:0 0 0 8px var(--good-soft); }
+  .hero.CONCEDE .icon{ background:var(--bad); box-shadow:0 0 0 8px var(--bad-soft); }
+  .hero.ESCALATE .icon{ background:var(--eggplant); color:var(--orchid); box-shadow:0 0 0 8px var(--person-soft); }
+  .hero .label{ font-size:10.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .hero .verdict{ font-family:var(--display); font-size:36px; line-height:1.05; text-transform:uppercase; letter-spacing:.01em; margin:2px 0; }
+  .hero.CONTEST .verdict{ color:var(--good-ink); } .hero.CONCEDE .verdict{ color:var(--bad-ink); } .hero.ESCALATE .verdict{ color:var(--person-ink); }
+  .hero .why{ color:var(--ink-2); margin-top:3px; }
+  .sure{ font-size:12px; font-weight:700; padding:7px 13px; border-radius:999px; background:var(--surface); border:1px solid var(--border); white-space:nowrap; }
+
+  /* "Under the hood" strip under the decision */
+  .hood{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .hood span{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:6px 12px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--border); color:var(--ink-2); }
+  .hood b{ color:var(--ink); }
+  .hood .hi{ background:var(--eggplant); border-color:transparent; color:var(--orchid); font-weight:700; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; }
+
+  /* Number tiles */
+  .tile{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); }
+  .tile .k{ font-size:10.5px; color:var(--muted); font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .tile .v{ font-family:var(--display); font-size:32px; line-height:1.1; margin-top:6px; letter-spacing:.01em; }
   .tile .d{ font-size:12.5px; color:var(--muted); margin-top:2px; }
   .tile .v.good{ color:var(--good-ink); } .tile .v.bad{ color:var(--bad-ink); } .tile .v.warn{ color:var(--warn-ink); }
+  .tile .v.or{ color:var(--orange-ink); } .tile .v.pu{ color:var(--accent); }
 
-  /* ---------- win-chance gauge ---------- */
-  .gauge{ position:relative; height:46px; margin:30px 0 26px; }
-  .gauge .track{ position:absolute; inset:16px 0; border-radius:7px; overflow:hidden; display:flex; }
+  /* Win-chance bar */
+  .gauge{ position:relative; height:46px; margin:32px 0 30px; }
+  .gauge .track{ position:absolute; inset:15px 0; border-radius:8px; overflow:hidden; display:flex; }
   .gauge .lose{ background:var(--bad-soft); } .gauge .win{ background:var(--good-soft); flex:1; }
-  .gauge .band{ position:absolute; top:16px; height:14px; background:var(--band); border-radius:7px; opacity:.95; }
-  .gauge .mark{ position:absolute; top:11px; width:24px; height:24px; margin-left:-12px; border-radius:50%;
-    background:var(--marker); border:3px solid var(--surface); box-shadow:0 0 0 1px var(--border); }
-  .gauge .be{ position:absolute; top:4px; bottom:4px; width:2px; margin-left:-1px; background:var(--ink); }
-  .gauge .be-l{ position:absolute; top:-18px; transform:translateX(-50%); font-size:12px; white-space:nowrap; color:var(--ink-2); }
-  .gauge .p-l{ position:absolute; bottom:-22px; transform:translateX(-50%); font-size:12.5px; font-weight:700; white-space:nowrap; }
-  .gauge .ax{ position:absolute; bottom:-22px; font-size:11.5px; color:var(--muted); }
+  .gauge .band{ position:absolute; top:15px; height:16px; background:var(--band); border-radius:8px; opacity:.95; }
+  .gauge .mark{ position:absolute; top:9px; width:28px; height:28px; margin-left:-14px; border-radius:50%;
+    background:var(--marker); border:4px solid var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .gauge .be{ position:absolute; top:4px; bottom:4px; width:2px; margin-left:-1px; background:var(--orange); }
+  .gauge .be-l{ position:absolute; top:-20px; transform:translateX(-50%); font-size:12px; white-space:nowrap; color:var(--orange-ink); font-weight:600; }
+  .gauge .p-l{ position:absolute; bottom:-26px; transform:translateX(-50%); font-size:13px; font-weight:800; white-space:nowrap; }
+  .gauge .ax{ position:absolute; bottom:-24px; font-size:11.5px; color:var(--muted); }
   .legend{ display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-2); margin-top:6px; }
   .legend i{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
 
-  /* ---------- fact chips ---------- */
+  /* Evidence facts */
   .facts{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
-  .fact{ border:1px solid var(--border); border-radius:9px; padding:10px 12px; display:flex; gap:10px; align-items:flex-start; background:var(--surface); }
-  .fact .ic{ flex-shrink:0; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13px; color:#fff; }
+  .fact{ border:1px solid var(--border); border-radius:12px; padding:11px 13px; display:flex; gap:11px; align-items:flex-start; background:var(--surface-2); }
+  .fact .ic{ flex-shrink:0; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13px; color:#fff; }
   .fact.yes .ic{ background:var(--good); } .fact.no .ic{ background:var(--bad); }
   .fact.unknown .ic{ background:var(--muted); } .fact.unread .ic{ background:var(--warn); color:#3a2600; }
   .fact .n{ font-weight:600; font-size:13.5px; }
   .fact .s{ font-size:12.5px; color:var(--ink-2); }
   .fact.yes .s b{ color:var(--good-ink); } .fact.no .s b{ color:var(--bad-ink); } .fact.unread .s b{ color:var(--warn-ink); }
 
-  /* ---------- checklist (what would change it) ---------- */
-  .todo{ display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:center; padding:12px 14px;
-    border:1px solid var(--border); border-radius:9px; margin-bottom:8px; background:var(--surface); }
+  /* "What would change it" checklist */
+  .todo{ display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:center; padding:13px 15px;
+    border:1px solid var(--border); border-radius:12px; margin-bottom:8px; background:var(--surface-2); }
   .todo .what{ font-weight:600; }
   .todo .how{ font-size:12.5px; color:var(--ink-2); }
-  .todo .gain{ text-align:right; font-weight:700; color:var(--good-ink); font-size:17px; }
+  .todo .gain{ text-align:right; font-family:var(--display); color:var(--good-ink); font-size:22px; }
   .todo .after{ text-align:right; font-size:12.5px; color:var(--ink-2); }
   .tag{ display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; margin-right:6px; }
   .tag.missing{ background:var(--accent-soft); color:var(--accent); }
   .tag.unread{ background:var(--warn-soft); color:var(--warn-ink); }
   .tag.adverse{ background:var(--bad-soft); color:var(--bad-ink); }
 
-  ol.steps{ margin:0; padding-left:20px; color:var(--ink-2); font-size:13px; }
-  ol.steps li{ margin-bottom:6px; } ol.steps code{ font-size:12px; }
-  .foot{ font:12px ui-monospace,Consolas,monospace; color:var(--muted); margin-top:10px; }
+  ol.steps{ margin:0; padding-left:22px; color:var(--ink-2); font:12.5px/1.6 ui-monospace,Consolas,monospace; }
+  ol.steps li{ margin-bottom:5px; } ol.steps li::marker{ color:var(--orange-ink); font-weight:700; }
+  .foot{ font:12px ui-monospace,Consolas,monospace; color:var(--muted); margin-top:12px; }
 
-  /* ---------- bars (insights) ---------- */
+  /* =====================================================================
+     "How it works" page
+     ===================================================================== */
+  .smarts{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .smart-card{ padding:20px 20px 18px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .smart-card .sk{ display:flex; align-items:center; gap:10px; color:var(--orange-ink); }
+  .smart-card .sk .no{ font-family:var(--display); font-size:22px; letter-spacing:0; }
+  .smart-card h3{ margin:8px 0 8px; font-size:16px; letter-spacing:-.01em; }
+  .smart-card p{ margin:0; font-size:13.5px; color:var(--ink-2); }
+  .smart-card .res{ margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-family:var(--serif); font-style:italic; font-size:14px; color:var(--accent); }
+  .honest{ display:flex; gap:18px; align-items:flex-start; padding:22px 24px; border-radius:18px; background:var(--eggplant); color:#fbeefa; margin-bottom:18px; }
+  .honest .hi{ font-size:26px; }
+  .honest b{ font-family:var(--serif); font-style:italic; font-size:19px; font-weight:700; color:var(--orchid); }
+  .honest p{ margin:6px 0 0; font-size:13.5px; color:rgba(251,238,250,.82); }
+  .rtable td:first-child{ font-weight:600; }
+  .rtable td.win{ color:var(--good-ink); font-weight:800; }
+  .rtable td.or{ color:var(--orange-ink); font-weight:800; }
+  .cta-band{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:26px 30px; border-radius:20px;
+    background:var(--orchid); color:var(--eggplant); }
+  .cta-band .t{ font-family:var(--display); font-size:34px; line-height:1; text-transform:uppercase; }
+  .cta-band .pill-out{ color:var(--eggplant); }
+
+  /* =====================================================================
+     Insights charts
+     ===================================================================== */
   .bars{ display:flex; flex-direction:column; gap:12px; }
   .bar-row{ display:grid; grid-template-columns:minmax(150px,240px) 1fr; gap:12px; align-items:center; }
-  .bar-row .lbl{ font-size:13.5px; }
-  .bar-track{ height:18px; display:flex; gap:2px; }
+  .bar-row .lbl{ font-size:13.5px; font-weight:500; }
+  .bar-track{ height:20px; display:flex; gap:2px; }
   .seg{ height:100%; min-width:2px; }
-  .seg:first-child{ border-radius:4px 0 0 4px; } .seg:last-child{ border-radius:0 4px 4px 0; } .seg:only-child{ border-radius:4px; }
-  .seg.s1{ background:var(--accent); } .seg.s2{ background:var(--series-2); }
+  .seg:first-child{ border-radius:5px 0 0 5px; } .seg:last-child{ border-radius:0 5px 5px 0; } .seg:only-child{ border-radius:5px; }
+  .seg.s1{ background:var(--eggplant); } .seg.s2{ background:var(--series-2); }
+  :root[data-theme="dark"] .seg.s1{ background:var(--orchid); }
+  @media (prefers-color-scheme: dark){ :root:where(:not([data-theme="light"])) .seg.s1{ background:var(--orchid); } }
   .seg.rest{ background:var(--line); } .seg.lost-hi{ background:var(--bad); } .seg.lost-lo{ background:var(--muted); }
   .bar-val{ font-size:12.5px; color:var(--ink-2); margin-left:8px; white-space:nowrap; }
   .pair{ display:flex; flex-direction:column; gap:4px; min-width:140px; }
   .pair .r{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-2); }
   .pair .t{ height:9px; border-radius:4px; }
-  .callout{ border-left:4px solid var(--warn); background:var(--warn-soft); border-radius:0 var(--radius) var(--radius) 0; padding:14px 18px; margin-bottom:12px; }
+  .callout{ border-left:4px solid var(--orange); background:var(--orange-soft); border-radius:0 14px 14px 0; padding:14px 18px; margin-bottom:12px; }
   .callout .ttl{ font-weight:700; margin-bottom:4px; }
   .badge{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
   .badge.specific{ background:var(--bad-soft); color:var(--bad-ink); }
-  .badge.systemic{ background:var(--warn-soft); color:var(--warn-ink); }
-  .badge.watch{ border:1px dashed var(--warn-ink); color:var(--warn-ink); }
+  .badge.systemic{ background:var(--orange-soft); color:var(--orange-ink); }
+  .badge.watch{ border:1px dashed var(--accent); color:var(--accent); }
   .badge.normal{ background:var(--surface-2); color:var(--ink-2); }
   table{ width:100%; border-collapse:collapse; font-size:13.5px; }
-  th{ text-align:left; font-weight:600; color:var(--ink-2); font-size:12.5px; padding:8px 10px; border-bottom:1px solid var(--line); }
-  td{ padding:10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th{ text-align:left; font-weight:700; color:var(--muted); font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; padding:8px 10px; border-bottom:1px solid var(--line); }
+  td{ padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
   tr:last-child td{ border-bottom:none; }
+  tbody tr:hover td{ background:var(--surface-2); }
   .scroll{ overflow-x:auto; }
 
-  /* ---------- queue ---------- */
-  .qcard{ display:grid; grid-template-columns:44px 1fr auto; gap:14px; align-items:center; }
-  .rank{ width:36px; height:36px; border-radius:50%; background:var(--warn-soft); color:var(--warn-ink); display:grid; place-items:center; font-weight:700; }
-  .mini{ position:relative; height:10px; background:var(--surface-2); border-radius:5px; margin:8px 0 4px; max-width:360px; }
+  /* =====================================================================
+     Needs a person
+     ===================================================================== */
+  .qcard{ display:grid; grid-template-columns:48px 1fr auto; gap:16px; align-items:center; }
+  .rank{ width:44px; height:44px; border-radius:50%; background:var(--eggplant); color:var(--orchid); display:grid; place-items:center;
+    font-family:var(--display); font-size:20px; }
+  .mini{ position:relative; height:10px; background:var(--surface-2); border-radius:5px; margin:9px 0 5px; max-width:360px; }
   .mini .b{ position:absolute; top:0; bottom:0; background:var(--band); border-radius:5px; }
   .mini .m{ position:absolute; top:-3px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--marker); border:2px solid var(--surface); }
   .mini .e{ position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); }
 
-  .empty{ text-align:center; padding:36px 16px; color:var(--ink-2); }
-  .empty .big{ font-size:17px; font-weight:650; color:var(--ink); margin-bottom:6px; }
+  .empty{ text-align:center; padding:40px 16px; color:var(--ink-2); }
+  .empty .big{ font-size:17px; font-weight:700; color:var(--ink); margin-bottom:6px; }
   code.cmd{ display:inline-block; margin-top:8px; padding:6px 10px; background:var(--surface-2); border-radius:6px; font-size:12.5px; }
+  .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 
-  #tip{ position:fixed; pointer-events:none; z-index:10; background:var(--ink); color:var(--surface); font-size:12.5px;
-    padding:6px 9px; border-radius:6px; max-width:280px; display:none; }
+  #tip{ position:fixed; pointer-events:none; z-index:30; background:var(--eggplant); color:#fbeefa; font-size:12.5px;
+    padding:7px 10px; border-radius:8px; max-width:280px; display:none; box-shadow:var(--shadow-lg); }
 
-  @media (max-width: 860px){
-    body{ flex-direction:column; } .rail{ position:static; width:auto; height:auto; border-right:0; border-bottom:1px solid var(--line); }
-    nav{ flex-direction:row; flex-wrap:wrap; } nav .h{ display:none; }
-    main{ padding:20px 16px 48px; } .grid2,.grid3,.grid4{ grid-template-columns:1fr 1fr; }
+  @media (max-width: 1100px){
+    .pipe{ grid-template-columns:repeat(3,1fr); } .stage:nth-child(3)::after{ display:none; }
+    .landing h1{ font-size:88px; } .smarts{ grid-template-columns:repeat(2,1fr); }
+    .topbar-in{ flex-wrap:wrap; gap:8px 16px; } nav{ order:3; flex:0 0 100%; justify-content:flex-start; gap:24px; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; }
+    nav button.active::after{ bottom:-4px; }
+  }
+  @media (max-width: 900px){
+    .topbar-in{ flex-wrap:wrap; padding:10px 16px; gap:10px 16px; } nav{ order:3; flex:0 0 100%; justify-content:flex-start; gap:20px; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; }
+    nav button.active::after{ bottom:-4px; }
+    main{ padding:18px 16px 56px; } h1{ font-size:42px; }
+    .landing{ padding:24px 22px 0; } .landing-grid{ grid-template-columns:1fr; min-height:0; } .orb-wrap{ height:340px; }
+    .landing h1{ font-size:72px; } .side-index{ display:none; }
+    .stats{ grid-template-columns:1fr 1fr; margin:6px -22px 0; } .stat{ padding:16px 22px 18px; } .stat:first-child{ padding-left:22px; }
+    .stat:nth-child(2){ border-right:0; } .stat:nth-child(-n+2){ border-bottom:1px solid rgba(64,8,73,.18); }
+    .grid2,.grid3,.grid4{ grid-template-columns:1fr 1fr; }
+    .steps3,.scenarios,.smarts{ grid-template-columns:1fr; } .pipe{ grid-template-columns:1fr 1fr; } .stage::after{ display:none; }
     .hero{ grid-template-columns:auto 1fr; } .hero .sure{ grid-column:1 / -1; justify-self:start; }
     .bar-row{ grid-template-columns:1fr; gap:4px; }
   }
-  @media (max-width: 520px){ .grid2,.grid3,.grid4{ grid-template-columns:1fr; } }
-  @media (prefers-reduced-motion: no-preference){ #result > *{ animation:fadeUp .3s ease-out both; } }
-  @keyframes fadeUp{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  @media (max-width: 520px){
+    .grid2,.grid3,.grid4,.pipe{ grid-template-columns:1fr; } .landing h1{ font-size:58px; } .landing .tag{ font-size:22px; }
+    .orb{ width:240px; height:240px; } .orb .big{ font-size:68px; } .chip.c2{ right:-4px; } .tools .status span:last-child{ display:none; }
+  }
+  @media (prefers-reduced-motion: no-preference){ #result > *{ animation:fadeUp .35s ease-out both; }
+    #result > *:nth-child(2){ animation-delay:.05s; } #result > *:nth-child(3){ animation-delay:.1s; } #result > *:nth-child(4){ animation-delay:.15s; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
 </style>
 </head>
 <body>
 
-<aside class="rail">
-  <div>
-    <div class="brand">Abstain</div>
-    <div class="brand-sub">Decides which card disputes to fight, which to accept, and which need a person — and explains why.</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>ABSTAIN</div>
+    <nav>
+      <button data-view="evaluate" class="active">Try it live</button>
+      <button data-view="how">How it works</button>
+      <button data-view="queue">Needs a person</button>
+      <button data-view="insights">Insights</button>
+    </nav>
+    <div class="tools">
+      <div class="status"><span class="dot waking" id="statusDot"></span><span id="statusText">Connecting…</span></div>
+      <details class="settings"><summary class="icon-btn" aria-label="Connection settings" title="Connection settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></summary>
+        <div class="pop"><div class="micro" style="color:var(--muted)">Connection settings</div>
+          <input id="apiBase" value="https://abstain-api.onrender.com" spellcheck="false" aria-label="API address">
+          <input id="apiKey" placeholder="API key (only if required)" spellcheck="false" aria-label="API key"></div>
+      </details>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme" title="Switch colour theme">☾</button>
+    </div>
   </div>
-  <nav>
-    <button data-view="evaluate" class="active"><span class="t">Check a dispute</span><span class="h">Get a decision with reasons</span></button>
-    <button data-view="queue"><span class="t">Needs a person</span><span class="h">Cases worth a human's time</span></button>
-    <button data-view="insights"><span class="t">Insights</span><span class="h">Why disputes are being lost</span></button>
-  </nav>
-  <div class="rail-foot">
-    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Connecting…</span></div>
-    <input id="apiBase" value="https://abstain-api.onrender.com" spellcheck="false" aria-label="API address">
-    <input id="apiKey" placeholder="API key (only if required)" spellcheck="false" aria-label="API key">
-    <button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">Switch to dark</button>
-  </div>
-</aside>
+</header>
 
 <main>
-  <!-- ================= CHECK A DISPUTE ================= -->
-  <section class="view active" id="view-evaluate">
-    <h1>Check a dispute</h1>
-    <p class="lead">Paste the evidence you have. Abstain reads it, estimates the chance of winning, and recommends what to do —
-      fight it, accept the loss, or have a person look at it when that is worth the cost.</p>
+  <div class="wake" id="wakeBanner">
+    <div class="spin" aria-hidden="true"></div>
+    <div><b>Waking up the server…</b> This demo runs on free hosting, which sleeps when nobody is using it.
+      The first load can take up to a minute — the page will fill in on its own.</div>
+  </div>
 
-    <div class="card">
-      <h2>Try an example</h2>
-      <p class="sub">Each one fills in the form below.</p>
-      <div class="chips-row">
-        <button class="pill" data-preset="strong">Parcel delivered and signed</button>
-        <button class="pill" data-preset="unreadable">Fraud claim, unusual card record</button>
-        <button class="pill" data-preset="weak">Wrong item sent, no refund offered</button>
+  <!-- ================= TRY IT LIVE ================= -->
+  <section class="view active" id="view-evaluate">
+    <div class="landing">
+      <div class="side-index"><div class="n">01</div><div class="micro" style="margin-top:6px">Chargeback<br>decision<br>engine</div></div>
+      <div class="landing-grid">
+        <div>
+          <div class="micro rule">Decisions that<br>know when<br>not to decide</div>
+          <h1>Fight.<br>Accept.<br>Ask.</h1>
+          <p class="tag">The AI reads the evidence. <b>It never touches the money.</b></p>
+          <p class="copy">Every chargeback is a bet. Abstain turns messy evidence into verified facts, a win chance with an
+            honest margin of error, and the decision worth the most money — and when it is genuinely unsure, it works out
+            whether a person’s time is worth paying for.</p>
+          <div class="cta"><button class="btn" id="ctaTry">Try a live case</button>
+            <button class="pill-out" id="ctaHow">See the engineering</button></div>
+        </div>
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="orb"><div class="core"><div class="big">86<small>%</small></div><div class="lbl">Chance to win</div><div class="rng">± 4% margin</div></div></div>
+          <div class="chip c1"><i>✓</i>Fight it · +₹33,583</div>
+          <div class="chip c2"><i>3</i>AI readings, all quoted</div>
+          <div class="chip c3"><i>?</i>Human worth ₹480 vs ₹150</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v">99.7<em>%</em></div><div class="d">of the best possible value on a 250-dispute benchmark</div></div>
+        <div class="stat"><div class="v">9<em>→</em>90%</div><div class="d">fact accuracy on wording the rules never saw</div></div>
+        <div class="stat"><div class="v">90<em>/</em>90</div><div class="d">“90% sure” ranges hold the truth 90% of the time</div></div>
+        <div class="stat"><div class="v">4<em>/</em>4</div><div class="d">planted problems found, zero false alarms</div></div>
       </div>
     </div>
 
+    <div class="sec-title"><div><div class="micro">The pipeline</div><h2>What happens to every dispute</h2></div>
+      <button class="link-btn" data-goto="how">Full details</button></div>
+    <div class="pipe" id="pipeShort"></div>
+
+    <div class="steps3" id="tryStart">
+      <div class="step"><div class="n">01</div><div><div class="st">Pick a test case</div><div class="sd">Each one fills in a realistic dispute and shows off a different part of the engine.</div></div></div>
+      <div class="step"><div class="n">02</div><div><div class="st">Press “Get decision”</div><div class="sd">See the answer, the win chance, the facts it proved, and its full reasoning.</div></div></div>
+      <div class="step"><div class="n">03</div><div><div class="st">Poke at it</div><div class="sd">Edit a document or the amount and run it again. Watch the decision move.</div></div></div>
+    </div>
+
     <div class="card">
+      <span class="micro eyebrow">Step 1</span>
+      <h2>Pick a test case</h2>
+      <p class="sub">Each case is built to exercise a different part of the engine. The expected answer is shown, so you can check it yourself.</p>
+      <div class="scenarios" id="scenarios"></div>
+      <div class="tryit" id="tryit" hidden><div class="ti" aria-hidden="true">💡</div><div id="tryitText"></div></div>
+    </div>
+
+    <div class="card">
+      <span class="micro eyebrow">Step 2</span>
       <h2>Dispute details</h2>
-      <p class="sub">Leave a document box empty if you do not have that document.</p>
+      <p class="sub">Filled in by the test case above — or write your own. Documents can be in any wording; leave a box empty if you do not have that document.</p>
+
+      <div class="form-sec">The dispute</div>
       <div class="grid3">
-        <div><label for="f_case_id">Case ID</label><input type="text" id="f_case_id"></div>
-        <div><label for="f_merchant_id">Merchant</label><select id="f_merchant_id"></select></div>
-        <div><label for="f_reason_code">Reason for the dispute</label><select id="f_reason_code"></select></div>
-        <div><label for="f_amount">Amount (₹)</label><input type="number" id="f_amount" min="1"></div>
-        <div><label for="f_cardholder">Cardholder name</label><input type="text" id="f_cardholder"></div>
-        <div><label for="f_days">Days left to respond</label><input type="number" id="f_days" min="0"></div>
+        <div><label for="f_case_id">Case ID</label><input type="text" id="f_case_id" placeholder="e.g. TEST-001">
+          <div class="hint">Any unique name for this dispute. Test cases fill one in for you.</div></div>
+        <div><label for="f_merchant_id">Merchant</label><select id="f_merchant_id"></select>
+          <div class="hint">Each merchant has its own costs and appetite for risk.</div></div>
+        <div><label for="f_reason_code">Reason for the dispute</label><select id="f_reason_code"></select>
+          <div class="hint">What the customer told their bank.</div></div>
+        <div><label for="f_amount">Amount (₹)</label><input type="number" id="f_amount" min="1" placeholder="e.g. 6500">
+          <div class="hint">The money at stake.</div></div>
+        <div><label for="f_cardholder">Cardholder name</label><input type="text" id="f_cardholder" placeholder="e.g. Priya Nair">
+          <div class="hint">Used to check who signed for delivery.</div></div>
+        <div><label for="f_days">Days left to respond</label><input type="number" id="f_days" min="0" placeholder="e.g. 9">
+          <div class="hint">Under 2 days is too late to fight.</div></div>
       </div>
-      <label style="margin:12px 0 16px;display:flex;gap:8px;align-items:center;font-weight:400">
-        <input type="checkbox" id="f_repeat"> This is a repeat dispute (second round, higher fees)</label>
+      <label class="check"><input type="checkbox" id="f_repeat"> This is a repeat dispute (second round, higher fees)</label>
+
+      <div class="form-sec">The evidence</div>
       <div class="grid2" id="docs"></div>
-      <div style="margin-top:18px"><button class="btn" id="btnEvaluate" disabled>Get decision</button></div>
+
+      <div class="submit-row">
+        <button class="btn" id="btnEvaluate" disabled>Get decision</button>
+        <span class="muted" style="font-size:13px">Takes a few seconds when the AI needs to read a document.</span>
+      </div>
       <div class="error" id="evalError" hidden></div>
     </div>
 
     <div id="result"></div>
   </section>
 
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="view" id="view-how">
+    <span class="micro rule eyebrow">Under the hood</span>
+    <h1>How Abstain <span class="serif" style="color:var(--orange)">decides</span></h1>
+    <p class="lead">Most “AI decision” tools ask a language model for a verdict and hope. Abstain splits the job:
+      the AI only reads documents, and every answer it gives must be proven by a quote. Statistics and plain arithmetic
+      do the rest — so every decision can be checked, explained and audited.</p>
+
+    <div class="pipe" id="pipeLong"></div>
+
+    <div class="sec-title"><div><div class="micro">Engineering</div><h2>Hard problems, solved</h2></div></div>
+    <div class="smarts">
+      <div class="smart-card"><div class="sk micro"><span class="no">01</span>Trust</div><h3>AI answers must quote their proof</h3>
+        <p>Every “yes” or “no” the AI gives has to come with a word-for-word quote from the documents. If the quote is not really there, the answer is thrown away. This blocks made-up answers by design, not by hoping the prompt works — and limits prompt injection hidden in customer documents.</p>
+        <div class="res">Hallucinated facts cannot reach the decision.</div></div>
+      <div class="smart-card"><div class="sk micro"><span class="no">02</span>Cost</div><h3>Rules first, AI only when needed</h3>
+        <p>Cheap rules read the documents first. The AI is only called for a document the rules could not read — and then three times, independently, so their agreement shows how sure the reading is.</p>
+        <div class="res">Familiar documents: zero AI calls.</div></div>
+      <div class="smart-card"><div class="sk micro"><span class="no">03</span>Honesty</div><h3>A win chance with a real margin of error</h3>
+        <p>The win chance comes from 30 models trained on different samples of past disputes, combined with the disagreement between the AI’s three readings. Facts nobody could read are estimated from history, not quietly ignored.</p>
+        <div class="res">“90% sure” really means 90%.</div></div>
+      <div class="smart-card"><div class="sk micro"><span class="no">04</span>Economics</div><h3>Asking a human is priced, not guessed</h3>
+        <p>“Ask a person” is not a confidence threshold. The engine calculates how much money a reviewer’s answer could save — the <i>value of information</i> — and compares it with the cost of their time. The queue is ranked by that value, not by age.</p>
+        <div class="res">People only see cases where their time pays.</div></div>
+      <div class="smart-card"><div class="sk micro"><span class="no">05</span>Explainability</div><h3>“What would change this decision?”</h3>
+        <p>For every dispute it does not fight, the engine re-runs the real model with facts changed, finds the smallest sets of evidence that would flip it, and prices each one. It even says whether that means collecting a document or fixing a business process.</p>
+        <div class="res">Every “no” comes with a to-do list.</div></div>
+      <div class="smart-card"><div class="sk micro"><span class="no">06</span>Statistics</div><h3>Finding the real cause of losses</h3>
+        <p>Insights compare each merchant with all the others, so a business-wide gap is not blamed on one shop. With about 70 comparisons at once, some look significant by pure luck — so findings must survive a Benjamini–Hochberg correction first.</p>
+        <div class="res">4 of 4 planted problems, zero false alarms.</div></div>
+    </div>
+
+    <div class="sec-title"><div><div class="micro">Evaluation</div><h2>Measured, not claimed</h2></div></div>
+    <div class="card">
+      <p class="sub" style="margin-bottom:10px">From the evaluation reports in the repository. Disputes are synthetic so the true answer is known at every step; “unfamiliar wording” was written after the rules were frozen.</p>
+      <div class="scroll"><table class="rtable">
+        <thead><tr><th>Test</th><th>Result</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Money vs “fight everything” (250 disputes)</td><td class="win">+₹51,079 (+12%)</td><td>99.7% of the best value any policy could get</td></tr>
+          <tr><td>Fact accuracy, unfamiliar wording</td><td class="or">9.3% → 89.5%</td><td>Rules alone vs rules + AI</td></tr>
+          <tr><td>Ranking quality (AUC), familiar wording</td><td>0.885</td><td>Clearly separates winnable from losing disputes</td></tr>
+          <tr><td>90% range coverage</td><td>0.90</td><td>The margin of error is exactly as wide as it claims</td></tr>
+          <tr><td>Value kept with AI vs perfect facts</td><td class="win">97%</td><td>₹23,444 of a possible ₹24,095</td></tr>
+          <tr><td>Planted problems in 1,200 disputes</td><td class="win">4 / 4</td><td>Found every one, no false alarms</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="honest">
+      <div class="hi" aria-hidden="true">🔬</div>
+      <div><b>Tested on real cases too — and honest about it.</b>
+        <p>The engine was also run, without retraining, on 150 real card-dispute decisions published by the UK Financial Ombudsman.
+          The model trained on synthetic data does not transfer to them yet: those decisions turn mostly on how the bank handled the
+          dispute, which the current nine facts do not cover. That result is published, not hidden — and it shows exactly what to build next.</p></div>
+    </div>
+
+    <div class="cta-band">
+      <div><div class="micro">Four live test cases</div><div class="t">Ready to see it work?</div></div>
+      <div class="chips-row" style="align-items:center"><button class="btn" data-goto="evaluate">Try it live</button>
+        <a class="pill-out" href="https://abstain-api.onrender.com/docs" target="_blank" rel="noopener" style="text-decoration:none">API docs</a></div>
+    </div>
+  </section>
+
   <!-- ================= NEEDS A PERSON ================= -->
   <section class="view" id="view-queue">
-    <h1>Needs a person</h1>
-    <p class="lead">Disputes the system chose not to decide alone, because a person checking them is worth more than it costs.
-      The most valuable ones are at the top — not the oldest.</p>
-    <div style="margin-bottom:14px"><button class="btn-2" id="btnQueue">Refresh</button></div>
+    <div class="page-head"><div>
+      <span class="micro rule eyebrow">Review queue</span>
+      <h1>Needs a <span class="serif" style="color:var(--orange)">person</span></h1></div>
+      <button class="btn-2" id="btnQueue">↻ Refresh</button></div>
+    <p class="lead">Disputes the engine chose not to decide alone, because a person checking them is worth more than it costs.
+      The most valuable ones are at the top — not the oldest. Open one with “Review”, then choose to fight it or accept the loss.</p>
     <div id="queue"></div>
   </section>
 
   <!-- ================= INSIGHTS ================= -->
   <section class="view" id="view-insights">
-    <h1>Insights</h1>
+    <span class="micro rule eyebrow">Analytics</span>
+    <h1><span class="serif" style="color:var(--orange)">Insights</span></h1>
     <p class="lead">Learned from disputes whose final result (won or lost) has been recorded. It answers three questions:
       what is going wrong across the whole business, which merchants have their own problems, and what evidence keeps going missing.</p>
-    <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 20px">
       <label for="scope" style="margin:0">Show</label>
-      <select id="scope" style="width:auto;min-width:240px"><option value="">Whole business</option></select>
-      <button class="btn-2" id="btnInsights">Refresh</button>
+      <select id="scope" style="width:auto;min-width:260px"><option value="">Whole business</option></select>
+      <button class="btn-2" id="btnInsights">↻ Refresh</button>
     </div>
     <div id="insights"></div>
   </section>
@@ -302,6 +653,15 @@ if(['localhost','127.0.0.1'].includes(location.hostname)) $('#apiBase').value = 
 
 const DOC_TYPES = {carrier_record:'Courier / delivery record', customer_messages:'Messages from the customer',
   order_record:'Order & payment record', fulfilment_record:'Warehouse / packing record', refund_record:'Refund & returns record', invoice:'Invoice'};
+// Example text shown in an empty document box, so people know what kind of text goes there.
+const DOC_HINTS = {
+  carrier_record:'e.g. Status: DELIVERED on 12-Mar 14:05. Signed by: P. Nair',
+  customer_messages:'e.g. From customer (13-Mar): Received the box today.',
+  order_record:'e.g. Auth response: address_check=PASS, cvc_check=PASS',
+  fulfilment_record:'e.g. Packed and shipped the listed model, serial no. 88213.',
+  refund_record:'e.g. Full refund offered on 03-Apr; customer declined.',
+  invoice:'e.g. Invoice #1042 — 1 × Wireless headphones — ₹6,500',
+};
 const FACT = {
   delivery_confirmed:            ['Delivered to the address',               'Delivery proof'],
   signed_by_cardholder:          ['Signed for by the cardholder',           "The cardholder's signature"],
@@ -317,14 +677,26 @@ const factName = f => (FACT[f] || [f])[0];
 let merchants = {};
 let demoData = false;
 
+// ---------- the five pipeline stages (text only, shown on two pages) ----------
+const STAGES = [
+  ['Read',          'Rules read the documents. The AI steps in only for what the rules cannot read.', 'Every AI answer must quote its proof, or it is thrown away.'],
+  ['Estimate',      'Proven facts become a chance of winning, with an honest margin of error.',       '30 models + 3 AI readings → a range, not a guess.'],
+  ['Decide',        'Plain arithmetic picks the option worth the most money.',                         'The AI never touches this step.'],
+  ['Price a human', 'If it is unsure, it checks whether a reviewer’s time is worth paying for.',      'Value of information vs cost of a reviewer.'],
+  ['Explain',       'It lists exactly which evidence would change the decision, and by how much.',   'Re-runs the real model — no separate “what-if” logic.'],
+];
+const pipeHTML = STAGES.map(([t, d, s], i) => `<div class="stage"><div class="sn">0${i + 1}</div><div class="stt">${t}</div>
+  <div class="sd">${d}</div><div class="smart">${s}</div></div>`).join('');
+$('#pipeShort').innerHTML = pipeHTML; $('#pipeLong').innerHTML = pipeHTML;
+
 // ---------- theme ----------
 function currentTheme(){ return document.documentElement.dataset.theme
   || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
 function setTheme(t){ document.documentElement.dataset.theme = t;
-  $('#themeBtn').textContent = t === 'dark' ? 'Switch to light' : 'Switch to dark';
+  $('#themeBtn').textContent = t === 'dark' ? '☀' : '☾';
   try{ localStorage.setItem('abstain-theme', t); }catch(e){} }
 try{ const saved = localStorage.getItem('abstain-theme'); if(saved) setTheme(saved); }catch(e){}
-$('#themeBtn').textContent = currentTheme() === 'dark' ? 'Switch to light' : 'Switch to dark';
+$('#themeBtn').textContent = currentTheme() === 'dark' ? '☀' : '☾';
 $('#themeBtn').onclick = () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
 
 // ---------- tooltips: any element with data-tip ----------
@@ -353,15 +725,21 @@ function show(v){
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
   if(v === 'queue') loadQueue(); if(v === 'insights') loadInsights();
+  scrollTo({top:0, behavior:'smooth'});
 }
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => show(b.dataset.goto));
+$('#ctaHow').onclick = () => show('how');
+$('#ctaTry').onclick = () => $('#tryStart').scrollIntoView({behavior:'smooth', block:'start'});
 
 // ---------- status + reference data ----------
+// The "waking up" banner stays until the server answers once.
 async function checkReady(){
   try{ const d = await api('/ready');
     demoData = !!d.demo_data;
+    $('#wakeBanner').hidden = true;
     $('#statusDot').className = 'dot ' + (d.llm_configured ? 'live' : 'rules');
     $('#statusText').textContent = d.llm_configured ? 'Connected · AI reading on' : 'Connected · rules only (no AI key)';
-  }catch(e){ $('#statusDot').className = 'dot'; $('#statusText').textContent = 'Cannot reach the API'; }
+  }catch(e){ $('#statusDot').className = 'dot waking'; $('#statusText').textContent = 'Waking up the server…'; }
 }
 async function loadReference(){
   try{
@@ -378,23 +756,57 @@ const mName = id => merchants[id]?.name || id;
 
 // ---------- evaluate ----------
 $('#docs').innerHTML = Object.entries(DOC_TYPES).map(([t, l]) =>
-  `<div><label for="doc_${t}">${l}</label><textarea id="doc_${t}"></textarea></div>`).join('');
+  `<div><label for="doc_${t}">${l}</label><textarea id="doc_${t}" placeholder="${esc(DOC_HINTS[t])}"></textarea></div>`).join('');
+
+// Test cases. "expect" is the answer the live system gives for the case as written,
+// "watch" points at the part of the engine the case shows off, and "tryit" is a
+// suggested edit that makes the decision change.
 const PRESETS = {
   strong: {m:'mch_01', rc:'13.1', amt:6500, name:'Priya Nair', days:9, docs:{
     carrier_record:'Tracking ID: DL482910331\nStatus: DELIVERED on 12-Mar 14:05.\nSigned by: P. Nair',
-    customer_messages:"From customer (13-Mar): Received the box today. I'm still raising a dispute with my bank."}},
+    customer_messages:"From customer (13-Mar): Received the box today. I'm still raising a dispute with my bank."},
+    emoji:'📦', title:'Parcel delivered and signed',
+    story:'Customer tells the bank the order never arrived — but the courier has a signature, and the customer admitted receiving it.',
+    watch:'<b>Zero AI calls.</b> The rules read every document, so the engine does not pay for the AI at all.', expect:'CONTEST',
+    tryit:'Delete the line <b>“Signed by: P. Nair”</b> and the customer’s message, then press <b>Get decision</b> again. Watch the win chance drop from 99% to about 69%.'},
   unreadable: {m:'mch_05', rc:'10.4', amt:40000, name:'Rohan Iyer', days:12, docs:{
-    order_record:'Order #44110\nAuth response: address_check=PASS, cvc_check=PASS\nCheckout session from an ISP in Pune; cardholder resides in Pune.\nCustomer since 2021 with 9 fulfilled orders and zero disputes.'}},
+    order_record:'Order #44110\nAuth response: address_check=PASS, cvc_check=PASS\nCheckout session from an ISP in Pune; cardholder resides in Pune.\nCustomer since 2021 with 9 fulfilled orders and zero disputes.'},
+    emoji:'💳', title:'Fraud claim, unusual card record',
+    story:'Cardholder says “I didn’t make this purchase.” The bank record is in a format the rules were never written for.',
+    watch:'<b>The AI steps in.</b> Rules can’t read it, so the AI reads it 3 times independently — every answer backed by a quote.', expect:'CONTEST',
+    tryit:'Open <b>“How this decision was made”</b> under the result to see the AI being called. Then delete the last line (order history) and run it again — the chance falls from about 86% to 64%.'},
   weak: {m:'mch_06', rc:'13.3', amt:2400, name:'Meera Das', days:6, docs:{
     fulfilment_record:'Stock-out on the listed variant; substituted with a similar model.',
     refund_record:'No return or refund was offered.',
-    customer_messages:'From customer (02-Apr): Item arrived but it is the older model, not what was advertised.'}},
+    customer_messages:'From customer (02-Apr): Item arrived but it is the older model, not what was advertised.'},
+    emoji:'🔄', title:'Wrong item sent, no refund offered',
+    story:'The shop swapped in a different model without asking, and never offered a refund.',
+    watch:'<b>Diagnosis, not just a “no”.</b> It tells you this needs a process fix — more paperwork would not help.', expect:'CONCEDE',
+    tryit:'Scroll to <b>“What would change this to Fight it”</b> under the result. Notice the red tag: the problem is how the order was handled, not missing evidence.'},
+  person: {m:'mch_02', rc:'10.4', amt:19000, name:'Kabir Mehta', days:10, docs:{
+    order_record:'Order #66120\nAuth response: address_check=PASS, cvc_check=PASS\nCheckout session from an IP in Lagos, Nigeria; cardholder resides in Mumbai.'},
+    emoji:'🧭', title:'Card checks pass, but ordered from abroad',
+    story:'The card’s address and CVV checks passed, yet the order came from another country. The evidence points both ways.',
+    watch:'<b>Knowing when not to decide.</b> It spots the contradiction, widens its margin of error, and prices a human review.', expect:'ESCALATE',
+    tryit:'Change the amount to <b>2000</b> and run it again — a person’s time is no longer worth it at that size, so the engine decides by itself. Then open <b>Needs a person</b> to see the ranked queue.'},
 };
+const EXPECT = {CONTEST:'✓ Fight it', CONCEDE:'✕ Accept the loss', ESCALATE:'? Ask a person'};
+$('#scenarios').innerHTML = Object.entries(PRESETS).map(([k, p]) => `
+  <button class="scn" data-preset="${k}">
+    <div class="emoji" aria-hidden="true">${p.emoji}</div>
+    <div class="stitle">${esc(p.title)}</div>
+    <div class="story">${esc(p.story)}</div>
+    <div class="meta"><div><span class="lab">Watch for</span><span class="watch">${p.watch}</span></div>
+      <div><span class="lab">Expected</span><span class="expect ${p.expect}">${EXPECT[p.expect]}</span></div></div>
+  </button>`).join('');
+
 function applyPreset(n){
   const p = PRESETS[n];
   $('#f_case_id').value = `demo-${n}-${Date.now().toString(36)}`; $('#f_merchant_id').value = p.m; $('#f_reason_code').value = p.rc;
   $('#f_amount').value = p.amt; $('#f_cardholder').value = p.name; $('#f_days').value = p.days; $('#f_repeat').checked = false;
   Object.keys(DOC_TYPES).forEach(t => $('#doc_' + t).value = p.docs[t] || '');
+  document.querySelectorAll('.scn').forEach(b => b.classList.toggle('selected', b.dataset.preset === n));
+  $('#tryitText').innerHTML = `<b>After you see the result, try this:</b> ${p.tryit}`; $('#tryit').hidden = false;
 }
 document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => applyPreset(b.dataset.preset));
 
@@ -428,17 +840,30 @@ function headline(d, body){
 }
 const SURE = {HIGH:'Very sure', MEDIUM:'Fairly sure', LOW:'Unsure — needs a person'};
 
+// A row of small chips that shows what the engine did behind the scenes for this dispute.
+function underTheHood(d){
+  const usedAI = d.llm_calls > 0;
+  const reader = usedAI ? `Read by <b>rules + AI</b>` : `Read by <b>rules only</b>`;
+  const calls = usedAI ? `<b>${d.llm_calls}</b> independent AI readings, each backed by quotes` : `<b>0</b> AI calls needed`;
+  const margin = `Win chance <b>${pct(d.p_win)} ± ${pct(d.p_win_std)}</b>`;
+  return `<div class="hood"><span class="hi">⚙ Under the hood</span><span>${reader}</span><span>${calls}</span>
+    <span>${margin}</span><span>Model <b>${esc(d.model_version)}</b></span></div>`;
+}
+
 function gauge(d, body){
   const p = d.p_win, lo = clamp(p - 1.645 * d.p_win_std), hi = clamp(p + 1.645 * d.p_win_std);
   const be = clamp(d.contest_cost_inr / body.amount_inr);
   const beLabel = be >= 1 ? 'Never worth fighting (costs more than the amount)' : `Worth fighting above ${pct(be)}`;
+  // The "0%" and "100%" end labels sit on the same line as the "N% chance to win" label,
+  // so an end label is left out when the chance label is close to it.
+  const showZero = p > 0.18, showHundred = p < 0.82;
   return `<div class="gauge" role="img" aria-label="Chance of winning ${pct(p)}, likely between ${pct(lo)} and ${pct(hi)}; ${beLabel}">
       <div class="track"><div class="lose" style="width:${be*100}%"></div><div class="win"></div></div>
       <div class="band" style="left:${lo*100}%;width:${Math.max(.6,(hi-lo)*100)}%" data-tip="Likely range: ${pct(lo)} to ${pct(hi)} (90% sure the true chance is in here)"></div>
       <div class="be" style="left:${be*100}%"></div><div class="be-l" style="left:${clamp(be,.12,.88)*100}%">${beLabel}</div>
       <div class="mark" style="left:${p*100}%" data-tip="Best estimate: ${pct(p)} chance of winning"></div>
       <div class="p-l" style="left:${clamp(p,.06,.94)*100}%">${pct(p)} chance to win</div>
-      <span class="ax" style="left:0">0%</span><span class="ax" style="right:0">100%</span>
+      ${showZero ? '<span class="ax" style="left:0">0%</span>' : ''}${showHundred ? '<span class="ax" style="right:0">100%</span>' : ''}
     </div>
     <div class="legend"><span><i style="background:var(--band)"></i>Likely range</span>
       <span><i style="background:var(--marker);border-radius:50%"></i>Best estimate</span>
@@ -465,7 +890,7 @@ function checklist(d){
   if(!opts.length) return '';
   const how = {missing:['missing','Collect it'], unread:['unread','Probably already in your documents — confirm it'], adverse:['adverse','Your records say no — this needs a process fix']};
   return `<div class="card"><h2>What would change this to “Fight it”</h2>
-    <p class="sub">Ranked by how much it would add. Each item on its own is enough unless shown together.</p>
+    <p class="sub">Found by re-running the real model with each fact changed. Ranked by how much it would add; each item on its own is enough unless shown together.</p>
     ${opts.map(o => `<div class="todo"><div>
         <div class="what">${o.evidence.map(f => esc(o.kinds[f] === 'adverse' ? factName(f) : (FACT[f] || [f, f])[1])).join(' + ')}</div>
         <div class="how">${o.evidence.map(f => `<span class="tag ${how[o.kinds[f]][0]}">${how[o.kinds[f]][1]}</span>`).join(' ')}</div></div>
@@ -477,31 +902,35 @@ function renderResult(d, body){
   const degraded = d.degraded_reason ? `<p class="error" style="margin:10px 0 0">The AI could not finish (${esc(d.degraded_reason)}), so this used rules only and is more cautious than usual.</p>` : '';
   $('#result').innerHTML = `
     <div class="hero ${d.action}"><div class="icon" aria-hidden="true">${ic}</div>
-      <div><div class="verdict">${verdict}</div><div class="why">${why}</div>${degraded}</div>
+      <div><div class="label">Recommendation</div><div class="verdict">${verdict}</div><div class="why">${why}</div>${degraded}</div>
       <div class="sure">${SURE[d.confidence] || d.confidence}</div></div>
+    ${underTheHood(d)}
 
     <div class="card"><h2>How likely are we to win?</h2>
-      <p class="sub">The dot is the best estimate. The shaded bar is how sure we are. The line is where fighting starts to pay off.</p>
+      <p class="sub">The dot is the best estimate. The shaded bar is how sure we are. The orange line is where fighting starts to pay off.</p>
       ${gauge(d, body)}
-      <div class="grid3" style="margin-top:22px">
+      <div class="grid3" style="margin-top:26px">
         <div class="tile"><div class="k">Expected result if we fight</div><div class="v num ${d.ev_contest_inr > 0 ? 'good' : 'bad'}">${inr(d.ev_contest_inr)}</div><div class="d">after ${inr(d.contest_cost_inr)} cost of fighting</div></div>
-        <div class="tile"><div class="k">Value of a person checking</div><div class="v num">${inr(d.review_value_inr)}</div><div class="d">how much a review could improve the outcome</div></div>
-        <div class="tile"><div class="k">Cost of a person checking</div><div class="v num">${inr(d.review_cost_inr)}</div><div class="d">${d.review_value_inr > d.review_cost_inr ? 'worth it — sent to a person' : 'not worth it — decided automatically'}</div></div>
+        <div class="tile"><div class="k">Value of a person checking</div><div class="v num pu">${inr(d.review_value_inr)}</div><div class="d">how much a review could improve the outcome</div></div>
+        <div class="tile"><div class="k">Cost of a person checking</div><div class="v num or">${inr(d.review_cost_inr)}</div><div class="d">${d.review_value_inr > d.review_cost_inr ? 'worth it — sent to a person' : 'not worth it — decided automatically'}</div></div>
       </div></div>
 
     <div class="card"><h2>What the evidence shows</h2>
-      <p class="sub">${d.extraction_source.startsWith('cascade') || d.extraction_source === 'llm' ? 'Read by rules and the AI. Every AI answer had to quote the documents word for word.' : 'Read by rules.'}</p>
+      <p class="sub">${d.extraction_source.startsWith('cascade') || d.extraction_source === 'llm' ? 'Read by rules and the AI. Every AI answer had to quote the documents word for word.' : 'Read by rules — the AI was not needed.'}</p>
       ${factCards(d)}</div>
 
     ${checklist(d)}
 
     <div class="card">
-      <h2>Record the final result</h2><p class="sub">When the card network decides, record it here. It feeds the Insights page.</p>
+      <h2>How this decision was made</h2><p class="sub">The engine’s own step-by-step audit trail, stored with every decision.</p>
+      <ol class="steps">${(d.audit_log || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="foot">case ${esc(d.case_id)} · evaluation #${d.evaluation_id} · model ${esc(d.model_version)} · ${d.llm_calls} AI calls · ${d.latency_ms} ms${d.idempotent_replay ? ' · repeated request, same answer returned' : ''}</div>
+    </div>
+
+    <div class="card">
+      <h2>Record the final result</h2><p class="sub">When the card network decides, record it here. It feeds the Insights page and the calibration check.</p>
       <div class="chips-row"><button class="btn-2" data-outcome="won">✓ We won</button><button class="btn-2" data-outcome="lost">✕ We lost</button>
         <span id="outcomeMsg" class="muted" style="align-self:center"></span></div>
-      <details class="more" style="margin-top:16px"><summary>How this decision was made (step by step)</summary>
-        <ol class="steps">${(d.audit_log || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
-      <div class="foot">case ${esc(d.case_id)} · evaluation #${d.evaluation_id} · model ${esc(d.model_version)} · ${d.llm_calls} AI calls · ${d.latency_ms} ms${d.idempotent_replay ? ' · repeated request, same answer returned' : ''}</div>
     </div>`;
   document.querySelectorAll('[data-outcome]').forEach(b => b.onclick = async () => {
     try{ await api(`/v1/disputes/${encodeURIComponent(d.case_id)}/outcome`, {method:'POST', body: JSON.stringify({outcome: b.dataset.outcome})});
@@ -520,7 +949,7 @@ async function loadQueue(){
     out.innerHTML = page.items.map((r, i) => {
       const lo = clamp(r.p_win - 1.645 * r.p_win_std), hi = clamp(r.p_win + 1.645 * r.p_win_std);
       return `<div class="card"><div class="qcard"><div class="rank" aria-label="Priority ${r.rank}">${r.rank}</div>
-        <div><div style="font-weight:650">${inr(r.amount_inr)} dispute <span class="muted" style="font-weight:400">· ${esc(r.case_id)}</span></div>
+        <div><div style="font-weight:700">${inr(r.amount_inr)} dispute <span class="muted" style="font-weight:400">· ${esc(r.case_id)}</span></div>
           <div class="mini" data-tip="Chance of winning ${pct(r.p_win)}, likely ${pct(lo)}–${pct(hi)}">
             <div class="b" style="left:${lo*100}%;width:${Math.max(1,(hi-lo)*100)}%"></div><div class="m" style="left:${r.p_win*100}%"></div></div>
           <div class="muted" style="font-size:13px">Win chance ${pct(r.p_win)} (likely ${pct(lo)}–${pct(hi)}) · a person's check is worth <b style="color:var(--ink)">${inr(r.net_review_value_inr)}</b> more than it costs</div></div>
@@ -563,7 +992,7 @@ function kpis(rc, calib, econ){
   if(calib.n < 50) cal = `<div class="v num">${calib.n}/50</div><div class="d">results needed before checking the predictions</div>`;
   else if(!calib.alert) cal = `<div class="v good">✓ On target</div><div class="d">predictions are off by ${pct(calib.ece, 1)} on average</div>`;
   else cal = `<div class="v bad">! Drifting</div><div class="d">off by ${pct(calib.ece, 1)} — retrain the model</div>`;
-  return `<div class="grid4" style="margin-bottom:16px">
+  return `<div class="grid4" style="margin-bottom:18px">
     <div class="tile"><div class="k">Disputes with a final result</div><div class="v num">${rc.resolved.toLocaleString('en-IN')}</div><div class="d">${rc.lost} lost</div></div>
     <div class="tile"><div class="k">Loss rate</div><div class="v num">${pct(lossRate)}</div><div class="d">of all resolved disputes</div></div>
     <div class="tile"><div class="k">Recovered by fighting</div><div class="v num ${econ.net_recovered_inr >= 0 ? 'good' : 'bad'}">${inr(econ.net_recovered_inr)}</div><div class="d">${econ.contested} fought · ${econ.won} won, after costs</div></div>
@@ -637,7 +1066,7 @@ async function loadInsights(){
             This demo fills itself with 600 sample disputes the first time it starts. It takes about a minute — this page will refresh on its own.</div>`
         : `<div class="card empty"><div class="big">No final results yet</div>
             Insights appear once disputes have a recorded result. After a dispute is decided by the card network,
-            use “We won” / “We lost” on the “Check a dispute” page.</div>`;
+            use “We won” / “We lost” on the “Try it live” page.</div>`;
       if(demoData) setTimeout(() => { if($('#view-insights').classList.contains('active')) loadInsights(); }, 15000);
       return;
     }

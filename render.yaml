@@ -1,4 +1,10 @@
-# Render blueprint: API + managed Postgres on the free tier.
+# Render blueprint: the API on the free tier.
+#
+# The database is a SQLite file inside the container, not a managed Postgres.
+# Render deletes free Postgres databases after about 30 days, which crashed the
+# demo. A SQLite file never expires. It is wiped on every restart, but
+# DEMO_SEED reloads the sample portfolio on startup, so the demo is never empty.
+# /app/.cache is used because it is the one folder the app user can write to.
 services:
   - type: web
     name: abstain-api
@@ -7,9 +13,7 @@ services:
     healthCheckPath: /ready
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: abstain-db
-          property: connectionString
+        value: sqlite:////app/.cache/abstain.db
       - key: GROQ_API_KEY
         sync: false
       - key: LLM_MODEL
@@ -24,7 +28,3 @@ services:
         value: "true"
       - key: CORS_ORIGINS
         value: https://abstain-kappa.vercel.app
-
-databases:
-  - name: abstain-db
-    plan: free
