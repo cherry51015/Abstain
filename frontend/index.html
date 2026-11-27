@@ -425,7 +425,7 @@
     .stats{ grid-template-columns:1fr 1fr; margin:6px -22px 0; } .stat{ padding:16px 22px 18px; } .stat:first-child{ padding-left:22px; }
     .stat:nth-child(2){ border-right:0; } .stat:nth-child(-n+2){ border-bottom:1px solid rgba(64,8,73,.18); }
     .grid2,.grid3,.grid4{ grid-template-columns:1fr 1fr; }
-    .steps3,.scenarios,.smarts{ grid-template-columns:1fr; } .pipe{ grid-template-columns:1fr 1fr; } .stage::after{ display:none; }
+    .steps3,.scenarios,.smarts{ grid-template-columns:1fr; } .pipe{ grid-template-columns:1fr 1fr; } .stage:not(:last-child)::after{ display:none; }
     .hero{ grid-template-columns:auto 1fr; } .hero .sure{ grid-column:1 / -1; justify-self:start; }
     .bar-row{ grid-template-columns:1fr; gap:4px; }
   }
@@ -437,6 +437,79 @@
     #result > *:nth-child(2){ animation-delay:.05s; } #result > *:nth-child(3){ animation-delay:.1s; } #result > *:nth-child(4){ animation-delay:.15s; } }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+
+  /* =====================================================================
+     More orchid and orange. Bright orchid / orange blocks and outlines,
+     with the deep eggplant kept mainly for text and small accents.
+     ===================================================================== */
+  body{ background:
+      radial-gradient(1000px 560px at 100% 0%, color-mix(in srgb, var(--orchid) 26%, transparent), transparent 62%),
+      radial-gradient(900px 520px at 0% 100%, rgba(255,90,10,.10), transparent 60%),
+      var(--page); background-attachment:fixed; }
+  .topbar{ border-bottom:0; }
+  .topbar::after{ content:''; display:block; height:3px; background:linear-gradient(90deg, var(--orchid), var(--orange) 55%, var(--orchid)); }
+  .icon-btn{ border-color:var(--orchid); }
+  main h1, .sec-title h2{ color:var(--accent); }
+
+  /* Cards get an orchid edge */
+  .card{ border-color:color-mix(in srgb, var(--orchid) 45%, transparent); border-top:4px solid var(--orchid); }
+  .btn-2{ border-color:var(--orchid); }
+  .btn-2:hover{ background:var(--orchid); color:var(--eggplant); border-color:var(--orchid); }
+
+  /* ---------- Try it live ---------- */
+  /* How-to-test steps: solid orange */
+  .step{ background:var(--orange); color:#fff; box-shadow:0 10px 24px rgba(255,90,10,.25); }
+  .step .n{ color:var(--eggplant); }
+  .step .sd{ color:rgba(255,255,255,.92); }
+
+  /* Test case cards: orchid outline, orange when hovered or loaded */
+  .scn{ border-color:color-mix(in srgb, var(--orchid) 60%, transparent); }
+  .scn .emoji{ background:var(--orchid); }
+  .scn:hover, .scn.selected{ border-color:var(--orange); }
+  .scn.selected{ background:color-mix(in srgb, var(--orchid) 18%, var(--surface)); }
+  .tryit{ background:var(--orchid); color:var(--eggplant); }
+
+  /* Dispute form boxes: orchid outline, orange in focus */
+  #view-evaluate input[type=text], #view-evaluate input[type=number], #view-evaluate select, #view-evaluate textarea{
+    border:1.5px solid color-mix(in srgb, var(--orchid) 70%, transparent); }
+  #view-evaluate input[type=text]:hover, #view-evaluate input[type=number]:hover, #view-evaluate select:hover, #view-evaluate textarea:hover{
+    border-color:var(--orchid); }
+  #view-evaluate input[type=text]:focus, #view-evaluate input[type=number]:focus, #view-evaluate select:focus, #view-evaluate textarea:focus{
+    border-color:var(--orange); }
+
+  /* Decision result */
+  .hood .hi{ background:var(--orange); color:#fff; }
+  .hood span{ border-color:color-mix(in srgb, var(--orchid) 50%, transparent); }
+  .tile{ background:color-mix(in srgb, var(--orchid) 14%, var(--surface)); border-color:color-mix(in srgb, var(--orchid) 45%, transparent); }
+  .fact, .todo{ background:color-mix(in srgb, var(--orchid) 12%, var(--surface)); }
+  .hero.ESCALATE{ background:linear-gradient(135deg, color-mix(in srgb, var(--orchid) 45%, transparent), transparent 75%), var(--surface); border-left-color:var(--orchid); }
+  .hero.ESCALATE .icon{ background:var(--orchid); color:var(--eggplant); }
+
+  /* ---------- How it works ---------- */
+  /* Pipeline stages on this page: solid orchid cards
+     (on "Try it live" they keep the plain dark style) */
+  #view-how .stage{ background:var(--orchid); border-color:transparent; color:var(--eggplant); }
+  #view-how .stage .sn{ color:#d94600; }
+  #view-how .stage .stt{ color:var(--eggplant); }
+  #view-how .stage .sd{ color:rgba(64,8,73,.82); }
+  #view-how .stage .smart{ color:var(--eggplant); border-top-color:rgba(64,8,73,.25); }
+  #view-how .stage:not(:last-child)::after{ box-shadow:0 0 0 3px var(--page); }
+
+  /* "Hard problems" cards: checkerboard of orchid and orange-topped cards */
+  .smart-card:nth-child(odd){ background:var(--orchid); border-color:transparent; color:var(--eggplant); }
+  .smart-card:nth-child(odd) .sk{ color:#c23c00; }
+  .smart-card:nth-child(odd) h3{ color:var(--eggplant); }
+  .smart-card:nth-child(odd) p{ color:rgba(64,8,73,.82); }
+  .smart-card:nth-child(odd) .res{ color:var(--eggplant); border-top-color:rgba(64,8,73,.25); }
+  .smart-card:nth-child(even){ border-top:4px solid var(--orange); }
+
+  /* "Tested on real cases": solid orange panel */
+  .honest{ background:var(--orange); color:var(--eggplant); box-shadow:0 14px 32px rgba(255,90,10,.28); }
+  .honest b{ color:var(--eggplant); }
+  .honest p{ color:rgba(64,8,73,.92); }
+
+  /* ---------- Needs a person ---------- */
+  .rank{ background:var(--orchid); color:var(--eggplant); }
 </style>
 </head>
 <body>
